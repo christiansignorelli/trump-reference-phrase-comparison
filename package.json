@@ -1,0 +1,21 @@
+{
+  "name": "trump-reference-phrase-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static browser demo that compares a short recording against Donald Trump reference phrase clips using explainable acoustic scoring.",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080",
+    "check": "node --check src/js/scoring.js && node --check src/js/app.js"
+  },
+  "keywords": [
+    "audio-analysis",
+    "web-audio-api",
+    "frontend",
+    "portfolio",
+    "scoring"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {}
+}

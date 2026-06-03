@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trump Reference Phrase Comparison</title>
+    <meta
+      name="description"
+      content="A static browser demo that compares your recording against a Donald Trump reference phrase profile using pitch, rhythm, energy, pauses, and timing."
+    />
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Trump Reference Phrase Comparison home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Trump Reference Phrase Comparison</span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#demo">Demo</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#limitations">Limitations</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Static portfolio project</p>
+          <h1 id="hero-title">Trump Reference Phrase Comparison</h1>
+          <p class="hero-text">
+            Compare your recording against a Donald Trump reference clip profile. Try to match the selected
+            reference phrase, then review how close your timing, rhythm, pitch, energy, and pauses were to
+            the reference. This demo does not transcribe speech or identify a speaker.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#demo">Try the demo</a>
+            <a class="button ghost" href="#limitations">Read limitations</a>
+          </div>
+        </div>
+        <div class="signal-preview" aria-hidden="true">
+          <span style="--h: 34%"></span>
+          <span style="--h: 58%"></span>
+          <span style="--h: 42%"></span>
+          <span style="--h: 76%"></span>
+          <span style="--h: 48%"></span>
+          <span style="--h: 84%"></span>
+          <span style="--h: 60%"></span>
+          <span style="--h: 38%"></span>
+          <span style="--h: 66%"></span>
+          <span style="--h: 52%"></span>
+          <span style="--h: 72%"></span>
+          <span style="--h: 44%"></span>
+        </div>
+      </section>
+
+      <section class="demo-shell" id="demo" aria-labelledby="demo-title">
+        <div class="demo-panel recorder-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive demo</p>
+            <h2 id="demo-title">Your recording vs. Trump reference</h2>
+          </div>
+
+          <ol class="flow-steps" aria-label="Demo flow">
+            <li><strong>Step 1</strong><span>Listen to or read the Donald Trump reference phrase.</span></li>
+            <li><strong>Step 2</strong><span>Record yourself saying the same phrase.</span></li>
+            <li><strong>Step 3</strong><span>Compare pitch/prosody, rhythm, energy, timing, pauses, and acoustic similarity against the reference.</span></li>
+            <li><strong>Step 4</strong><span>Review what matched and what did not.</span></li>
+          </ol>
+
+          <div class="reference-box">
+            <label for="phrase-select">Reference Phrase</label>
+            <select id="phrase-select"></select>
+            <blockquote id="reference-text">Loading reference phrase...</blockquote>
+            <div class="reference-audio-row">
+              <button id="play-reference-button" class="button secondary" type="button" disabled>Play Trump Reference</button>
+              <span id="reference-audio-status">Loading Trump reference audio...</span>
+            </div>
+            <audio id="reference-audio" preload="metadata"></audio>
+            <p id="reference-note" class="helper-text"></p>
+          </div>
+
+          <div class="recorder-box">
+            <div class="meter" aria-hidden="true">
+              <span id="meter-bar"></span>
+            </div>
+            <canvas id="waveform" class="waveform" width="880" height="160" aria-label="Recording waveform"></canvas>
+            <div class="recording-meta">
+              <span id="status-pill" class="status-pill">Ready</span>
+              <span id="timer">0:00</span>
+            </div>
+            <div class="action-row">
+              <button id="record-button" class="button primary" type="button">Start recording</button>
+              <button id="play-button" class="button secondary" type="button" disabled>Play recording</button>
+              <button id="score-button" class="button secondary" type="button" disabled>Compare to reference</button>
+            </div>
+            <div class="test-row">
+              <button id="test-reference-button" class="button ghost" type="button" disabled>Use Trump reference as test recording</button>
+              <span id="self-test-status">Reference self-check will appear after the clip loads.</span>
+            </div>
+            <audio id="preview-audio" hidden></audio>
+            <p id="recording-help" class="helper-text">
+              Best results come from a clear 2 to 6 second recording in a quiet room.
+            </p>
+          </div>
+        </div>
+
+        <div class="demo-panel results-panel" aria-labelledby="results-title">
+          <div class="section-heading">
+            <p class="eyebrow">Results</p>
+            <h2 id="results-title">Similarity to Trump Reference</h2>
+            <p class="helper-text">How close your recording was to the selected Trump phrase.</p>
+          </div>
+          <div class="overall-card">
+            <div>
+              <span>Reference Match Score</span>
+              <button class="info-button" type="button" aria-label="Reference Match Score explanation" data-tooltip="Final score showing how closely your recording matched the selected Trump reference clip across pitch/prosody, rhythm, energy, timing, pauses, acoustic similarity, and confidence checks.">i</button>
+            </div>
+            <strong id="overall-score">--</strong>
+          </div>
+          <div id="score-grid" class="score-grid"></div>
+          <div id="gate-message" class="gate-message">
+            Record yourself saying the selected Trump reference phrase, then compare your take to the reference.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band two-column" aria-labelledby="does-well-title">
+        <div>
+          <p class="eyebrow">Project strengths</p>
+          <h2 id="does-well-title">What this demo does well</h2>
+        </div>
+        <ul class="feature-list">
+          <li>It runs entirely in the browser.</li>
+          <li>It does not require users to install Whisper or Python.</li>
+          <li>It works as a static portfolio demo.</li>
+          <li>It includes local Trump reference clips as static audio assets.</li>
+          <li>It compares acoustic features like pitch, rhythm, energy, pauses, and timing against the selected Trump reference clip.</li>
+          <li>It gives transparent, explainable scoring instead of a black-box result.</li>
+        </ul>
+      </section>
+
+      <section class="section-band two-column" aria-labelledby="compared-title">
+        <div>
+          <p class="eyebrow">Scoring inputs</p>
+          <h2 id="compared-title">What gets compared</h2>
+        </div>
+        <ul class="feature-list">
+          <li><strong>Pitch/prosody:</strong> average pitch, pitch variation, and pitch contour compared to the Trump reference clip.</li>
+          <li><strong>Rhythm:</strong> speaking-rate proxy and energy-peak rhythm pattern compared to the reference.</li>
+          <li><strong>Energy:</strong> loudness, loudness variation, and energy shape over time compared to the reference.</li>
+          <li><strong>Timing:</strong> total duration, speech duration, and speech/silence pattern compared to the reference.</li>
+          <li><strong>Pauses:</strong> amount and distribution of pauses compared to the reference.</li>
+          <li><strong>Phrase/content match:</strong> a timing-based guardrail; it does not transcribe or verify exact words.</li>
+        </ul>
+      </section>
+
+      <section class="section-band two-column" id="limitations" aria-labelledby="limitations-title">
+        <div>
+          <p class="eyebrow">Clear boundaries</p>
+          <h2 id="limitations-title">Limitations</h2>
+        </div>
+        <ul class="feature-list warning-list">
+          <li>It does not transcribe speech.</li>
+          <li>It does not verify the exact words spoken.</li>
+          <li>It does not use Whisper or any speech-to-text model.</li>
+          <li>A different phrase with similar timing may still score reasonably well.</li>
+          <li>This is an acoustic similarity demo, not a production-grade speaker verification system.</li>
+          <li>It should not be used for identity verification, hiring decisions, medical purposes, legal purposes, or any high-stakes use.</li>
+        </ul>
+      </section>
+
+      <section class="section-band" id="how-it-works" aria-labelledby="how-title">
+        <div class="section-heading wide">
+          <p class="eyebrow">Pipeline</p>
+          <h2 id="how-title">How the scoring works</h2>
+        </div>
+        <ol class="steps">
+          <li>The browser records the user's voice.</li>
+          <li>The frontend extracts acoustic features from the user's recording.</li>
+          <li>The selected Donald Trump reference clip is decoded in the browser and converted into an acoustic profile.</li>
+          <li>The user's features are compared against that browser-extracted reference profile.</li>
+          <li><code>scoring.js</code> calculates pitch/prosody, rhythm, energy, timing, pause, acoustic similarity, and confidence scores.</li>
+          <li>The Reference Match Score combines those acoustic scores.</li>
+          <li>The Phrase/content match gate checks whether duration, speech rate, pauses, and timing roughly match the selected Trump phrase.</li>
+          <li>The final score is capped if that gate fails, but the acoustic subscores are still shown separately.</li>
+          <li>A confidence score tells the user whether enough features were available.</li>
+        </ol>
+      </section>
+
+      <section class="section-band split-info" aria-labelledby="built-title">
+        <div>
+          <p class="eyebrow">Stack</p>
+          <h2 id="built-title">Built with</h2>
+          <div class="tag-row" aria-label="Technologies used">
+            <span>JavaScript</span>
+            <span>Web Audio API</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>GitHub Pages</span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Intent</p>
+          <h2>Why I built this</h2>
+          <p class="body-copy">
+            The goal was to explore explainable acoustic comparison against a recognizable reference phrase in
+            a fully static web demo, without relying on server-side transcription. The project focuses on honest
+            browser-based feature extraction and clear score explanations that a non-technical reviewer can understand.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="src/js/scoring.js"></script>
+    <script src="src/js/app.js"></script>
+  </body>
+</html>
